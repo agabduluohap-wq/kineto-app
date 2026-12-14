@@ -1,0 +1,171 @@
+<!doctype html>
+<html
+  lang="ru"
+  data-composition-variables='[
+    {"id":"brandName","type":"string","label":"Brand","default":"KINETO"},
+    {"id":"handle","type":"string","label":"Instagram Handle","default":"@kineto_app01"},
+    {"id":"ctaWord","type":"string","label":"CTA Keyword","default":"ТЕСТ"},
+    {"id":"accent","type":"color","label":"Primary Accent","default":"#C8FF00"},
+    {"id":"cyan","type":"color","label":"Secondary Accent","default":"#38BDF8"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "KinetoBlack";
+        src: url("assets/fonts/KinetoBlack.ttf") format("truetype");
+        font-weight: 900;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "KinetoBold";
+        src: url("assets/fonts/KinetoBold.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "KinetoRegular";
+        src: url("assets/fonts/KinetoRegular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+      }
+      :root {
+        --ground: #0a0c10;
+        --ink: #f8fafc;
+        --accent: #c8ff00;
+        --cyan: #38bdf8;
+        --orange: #ff6b2c;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: "KinetoBold", sans-serif;
+        color: var(--ink);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0a0c10;
+      }
+      .scene-host {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="15"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div
+        id="scene1_hook"
+        class="clip scene-host"
+        data-composition-id="scene1_hook"
+        data-composition-src="compositions/scene1_hook.html"
+        data-start="0"
+        data-duration="2.8"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 1;"
+      ></div>
+
+      <div
+        id="scene2_combat"
+        class="clip scene-host"
+        data-composition-id="scene2_combat"
+        data-composition-src="compositions/scene2_combat.html"
+        data-start="2.8"
+        data-duration="3.6"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2;"
+      ></div>
+
+      <div
+        id="scene3_aicam"
+        class="clip scene-host"
+        data-composition-id="scene3_aicam"
+        data-composition-src="compositions/scene3_aicam.html"
+        data-start="6.4"
+        data-duration="3.2"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 3;"
+      ></div>
+
+      <div
+        id="scene4_kz"
+        class="clip scene-host"
+        data-composition-id="scene4_kz"
+        data-composition-src="compositions/scene4_kz.html"
+        data-start="9.6"
+        data-duration="2.8"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 4;"
+      ></div>
+
+      <div
+        id="scene5_cta"
+        class="clip scene-host"
+        data-composition-id="scene5_cta"
+        data-composition-src="compositions/scene5_cta.html"
+        data-start="12.4"
+        data-duration="2.6"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 5;"
+      ></div>
+
+      <audio
+        id="bgm"
+        class="clip"
+        data-start="0"
+        data-duration="15"
+        data-track-index="1"
+        data-volume="0.9"
+        data-fade-out="0.45"
+        src="assets/audio/kineto_reel1_beat.mp3"
+      ></audio>
+    </div>
+
+    <script>
+      const mainTl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = mainTl;
+      mainTl.seek(0);
+    </script>
+  </body>
+</html>

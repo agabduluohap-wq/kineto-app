@@ -1,0 +1,199 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "KinetoBlack";
+      src: url("assets/fonts/KinetoBlack.ttf") format("truetype");
+      font-weight: 900;
+    }
+    @font-face {
+      font-family: "KinetoBold";
+      src: url("assets/fonts/KinetoBold.ttf") format("truetype");
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0a0c10;
+      font-family: "KinetoBold", sans-serif;
+    }
+    #s2-glow {
+      position: absolute;
+      left: 80px;
+      top: 420px;
+      width: 920px;
+      height: 920px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 107, 44, 0.24) 0%, rgba(200, 255, 0, 0.08) 45%, rgba(10, 12, 16, 0) 72%);
+    }
+    #s2-safe {
+      position: absolute;
+      left: 120px;
+      top: 240px;
+      width: 840px;
+      height: 1220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    #s2-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    #s2-kicker {
+      display: inline-flex;
+      align-self: center;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(255, 107, 44, 0.16);
+      border: 2px solid #ff6b2c;
+      color: #ff8c5a;
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 30px;
+      letter-spacing: 0.06em;
+    }
+    #s2-title {
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 62px;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+    .s2-lime {
+      color: #c8ff00;
+    }
+    #s2-stage {
+      position: relative;
+      width: 780px;
+      height: 760px;
+      border-radius: 40px;
+      background: #ffffff;
+      border: 5px solid #c8ff00;
+      overflow: hidden;
+    }
+    .s2-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+    }
+    #s2-badge-row {
+      width: 780px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 30px;
+      border-radius: 26px;
+      background: #121722;
+      border: 2px solid #263248;
+    }
+    #s2-sport-box,
+    #s2-sport-wrest,
+    #s2-sport-judo {
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 32px;
+      color: #c8ff00;
+    }
+    #s2-caption {
+      font-family: "KinetoBold", sans-serif;
+      font-size: 28px;
+      color: #e2e8f0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene2_combat" data-width="1080" data-height="1920">
+    <div id="s2-glow" data-layout-ignore="true"></div>
+
+    <div id="s2-safe">
+      <div id="s2-header">
+        <div id="s2-kicker">ПОДСВЕТКА МЫШЦ + ПАРТНЁР</div>
+        <div id="s2-title">
+          <span class="s2-lime">176+</span> АНАТОМИЧЕСКИХ<br />3D-АНИМАЦИЙ
+        </div>
+      </div>
+
+      <div id="s2-stage">
+        <video
+          id="s2-vid-box"
+          class="clip s2-vid"
+          data-start="0"
+          data-duration="1.2"
+          data-track-index="0"
+          muted
+          playsinline
+          src="assets/videos/box_jab_cross.mp4"
+          style="z-index: 1;"
+        ></video>
+        <video
+          id="s2-vid-wrest"
+          class="clip s2-vid"
+          data-start="1.2"
+          data-duration="1.2"
+          data-track-index="0"
+          muted
+          playsinline
+          src="assets/videos/wrest_double_leg.mp4"
+          style="z-index: 2;"
+        ></video>
+        <video
+          id="s2-vid-judo"
+          class="clip s2-vid"
+          data-start="2.4"
+          data-duration="1.2"
+          data-track-index="0"
+          muted
+          playsinline
+          src="assets/videos/judo_ogoshi.mp4"
+          style="z-index: 3;"
+        ></video>
+      </div>
+
+      <div id="s2-badge-row">
+        <div id="s2-caption">БОКС · БОРЬБА · MMA · ДЗЮДО</div>
+        <div id="s2-sport-box">3D PRO</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#s2-header",
+      { y: -24, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" },
+      0
+    );
+    tl.fromTo(
+      "#s2-stage",
+      { scale: 0.94, opacity: 0.85 },
+      { scale: 1.0, opacity: 1, duration: 0.35, ease: "power3.out" },
+      0
+    );
+    // Subtle pulse on each combat clip switch (1.2s, 2.4s)
+    tl.fromTo(
+      "#s2-stage",
+      { scale: 0.97 },
+      { scale: 1.0, duration: 0.22, ease: "power2.out", immediateRender: false },
+      1.2
+    );
+    tl.fromTo(
+      "#s2-stage",
+      { scale: 0.97 },
+      { scale: 1.0, duration: 0.22, ease: "power2.out", immediateRender: false },
+      2.4
+    );
+    tl.fromTo(
+      "#s2-badge-row",
+      { y: 22, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" },
+      0.15
+    );
+    window.__timelines["scene2_combat"] = tl;
+  </script>
+</template>

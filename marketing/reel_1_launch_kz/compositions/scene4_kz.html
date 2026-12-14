@@ -1,0 +1,159 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "KinetoBlack";
+      src: url("assets/fonts/KinetoBlack.ttf") format("truetype");
+      font-weight: 900;
+    }
+    @font-face {
+      font-family: "KinetoBold";
+      src: url("assets/fonts/KinetoBold.ttf") format("truetype");
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0a0c10;
+      font-family: "KinetoBold", sans-serif;
+    }
+    #s4-glow {
+      position: absolute;
+      left: 100px;
+      top: 380px;
+      width: 880px;
+      height: 880px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 255, 0, 0.2) 0%, rgba(56, 189, 248, 0.12) 48%, rgba(10, 12, 16, 0) 74%);
+    }
+    #s4-safe {
+      position: absolute;
+      left: 120px;
+      top: 240px;
+      width: 840px;
+      height: 1220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #s4-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+    #s4-kicker {
+      display: inline-flex;
+      align-self: center;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(200, 255, 0, 0.14);
+      border: 2px solid #c8ff00;
+      color: #c8ff00;
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 30px;
+      letter-spacing: 0.06em;
+    }
+    #s4-title {
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 64px;
+      line-height: 1.06;
+      color: #ffffff;
+    }
+    #s4-cards {
+      width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .s4-card {
+      padding: 34px 36px;
+      border-radius: 30px;
+      background: #121824;
+      border: 2px solid #263449;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .s4-card-lime {
+      border-color: #c8ff00;
+      background: #141d17;
+    }
+    .s4-card-cyan {
+      border-color: #38bdf8;
+      background: #101b27;
+    }
+    .s4-card-orange {
+      border-color: #ff6b2c;
+      background: #1f1614;
+    }
+    .s4-head-lime {
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 38px;
+      color: #c8ff00;
+    }
+    .s4-head-cyan {
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 38px;
+      color: #38bdf8;
+    }
+    .s4-head-orange {
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 38px;
+      color: #ff8c5a;
+    }
+    .s4-body {
+      font-family: "KinetoBold", sans-serif;
+      font-size: 30px;
+      line-height: 1.24;
+      color: #f1f5f9;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4_kz" data-width="1080" data-height="1920">
+    <div id="s4-glow" data-layout-ignore="true"></div>
+
+    <div id="s4-safe">
+      <div id="s4-header">
+        <div id="s4-kicker">РАЗРАБОТАНО В КАЗАХСТАНЕ</div>
+        <div id="s4-title">ТО, ЧЕГО НЕТ<br />У ДРУГИХ</div>
+      </div>
+
+      <div id="s4-cards">
+        <div class="s4-card s4-card-lime">
+          <div class="s4-head-lime">16 ТРАВМ — БЕСПЛАТНО</div>
+          <div class="s4-body">Колени, грыжа, давление — авто-замена опасных упражнений</div>
+        </div>
+
+        <div class="s4-card s4-card-orange">
+          <div class="s4-head-orange">КБЖУ КУХНИ КАЗАХСТАНА</div>
+          <div class="s4-body">Бешбармак, казы, курт, плов + баланс «Съел / Сжёг»</div>
+        </div>
+
+        <div class="s4-card s4-card-cyan">
+          <div class="s4-head-cyan">20 ГОРОДОВ + ИМПУЛЬС</div>
+          <div class="s4-body">Залы, тренеры и звонки E2EE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#s4-header",
+      { y: -22, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" },
+      0
+    );
+    tl.fromTo(
+      ".s4-card",
+      { y: 28, scale: 0.96, opacity: 0 },
+      { y: 0, scale: 1.0, opacity: 1, duration: 0.28, stagger: 0.14, ease: "back.out(1.2)" },
+      0.06
+    );
+    window.__timelines["scene4_kz"] = tl;
+  </script>
+</template>

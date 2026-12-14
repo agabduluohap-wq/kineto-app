@@ -1,0 +1,101 @@
+# Codemagic Cloud CI/CD для Kineto (kz.kineto.app)
+# Собирает подписанные iOS (.ipa -> прямо в TestFlight на твой iPhone!) и Android (.aab)
+# БЕЗ локального Mac / Xcode и БЕЗ установки Android Studio!
+#
+# Перед первым запуском в Codemagic:
+# 1. Залей репозиторий на GitHub (скрипт: .\scripts\push_to_github_for_testflight.ps1)
+# 2. В Codemagic -> Teams -> Integrations добавь App Store Connect API Key с именем: kineto_asc_api_key
+# 3. Запусти workflow "Kineto iPhone TestFlight (.ipa)" — сборка сама появится в приложении TestFlight!
+
+workflows:
+  ios-testflight:
+    name: Kineto iPhone TestFlight (.ipa)
+    max_build_duration: 90
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: kineto_asc_api_key
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: kz.kineto.app
+      vars:
+        BUNDLE_ID: "kz.kineto.app"
+        # Для пробного запуска TestFlight оставляем пустым — «Импульс» сразу работает через глобальное облако!
+        # После деплоя своего сервера (server/fly.toml) впиши сюда: "wss://impulse.kineto.kz/ws"
+        KINETO_SERVER_URL: ""
+        KINETO_FOUNDER_FREE: "true"
+        KINETO_PRIVACY_URL: "https://kineto.kz/privacy.html"
+        KINETO_TERMS_URL: "https://kineto.kz/terms.html"
+    scripts:
+      - name: Set up local.properties & Flutter packages
+        script: flutter pub get
+      - name: Install iOS CocoaPods (ML Kit + WebRTC + Camera + StoreKit)
+        script: |
+          cd ios
+          pod install --repo-update
+      - name: Apply Xcode code signing profiles
+        script: xcode-project use-profiles
+      - name: Run Flutter analyzer & all unit tests
+        script: |
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Build signed iOS IPA for TestFlight
+        script: |
+          BUILD_NUM="${PROJECT_BUILD_NUMBER:-${CM_BUILD_ID:-1}}"
+          echo "Building Kineto iOS v1.0.0+$BUILD_NUM for TestFlight..."
+          flutter build ipa --release \
+            --build-name=1.0.0 \
+            --build-number="$BUILD_NUM" \
+            --export-options-plist=/Users/builder/export_options.plist \
+            --dart-define=KINETO_SERVER_URL="$KINETO_SERVER_URL" \
+            --dart-define=KINETO_FOUNDER_FREE="$KINETO_FOUNDER_FREE" \
+            --dart-define=KINETO_PRIVACY_URL="$KINETO_PRIVACY_URL" \
+            --dart-define=KINETO_TERMS_URL="$KINETO_TERMS_URL"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - flutter_drive.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
+
+  android-release:
+    name: Kineto Android Release (Google Play .aab)
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      flutter: stable
+      java: 17
+      vars:
+        PACKAGE_NAME: "kz.kineto.app"
+        KINETO_SERVER_URL: ""
+        KINETO_FOUNDER_FREE: "true"
+        KINETO_PRIVACY_URL: "https://kineto.kz/privacy.html"
+        KINETO_TERMS_URL: "https://kineto.kz/terms.html"
+      android_signing:
+        - kineto_upload_keystore
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Run analyzer & unit tests
+        script: |
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Build signed Android App Bundle (.aab)
+        script: |
+          BUILD_NUM="${PROJECT_BUILD_NUMBER:-${CM_BUILD_ID:-1}}"
+          flutter build appbundle --release \
+            --build-name=1.0.0 \
+            --build-number="$BUILD_NUM" \
+            --dart-define=KINETO_SERVER_URL="$KINETO_SERVER_URL" \
+            --dart-define=KINETO_FOUNDER_FREE="$KINETO_FOUNDER_FREE" \
+            --dart-define=KINETO_PRIVACY_URL="$KINETO_PRIVACY_URL" \
+            --dart-define=KINETO_TERMS_URL="$KINETO_TERMS_URL"
+    artifacts:
+      - build/**/outputs/**/*.aab
+      - build/**/outputs/**/mapping.txt

@@ -1,0 +1,196 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "KinetoBlack";
+      src: url("assets/fonts/KinetoBlack.ttf") format("truetype");
+      font-weight: 900;
+    }
+    @font-face {
+      font-family: "KinetoBold";
+      src: url("assets/fonts/KinetoBold.ttf") format("truetype");
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #070b12;
+      font-family: "KinetoBold", sans-serif;
+    }
+    #s3-bg-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s3-bg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+    #s3-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 11, 18, 0.9) 0%,
+        rgba(7, 11, 18, 0.45) 36%,
+        rgba(7, 11, 18, 0.45) 60%,
+        rgba(7, 11, 18, 0.95) 85%,
+        rgba(7, 11, 18, 0.98) 100%
+      );
+    }
+    #s3-scanline {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 6px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0), #38bdf8, #c8ff00, #38bdf8, rgba(56, 189, 248, 0));
+      box-shadow: 0 0 28px 6px rgba(56, 189, 248, 0.75);
+    }
+    #s3-safe {
+      position: absolute;
+      left: 120px;
+      top: 240px;
+      width: 840px;
+      height: 1240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    #s3-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    #s3-pill {
+      display: inline-flex;
+      align-self: center;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: rgba(8, 22, 36, 0.92);
+      border: 2px solid #38bdf8;
+      color: #38bdf8;
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 30px;
+      letter-spacing: 0.08em;
+    }
+    #s3-title {
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 62px;
+      line-height: 1.06;
+      color: #ffffff;
+    }
+    .s3-cyan {
+      color: #38bdf8;
+    }
+    #s3-metrics {
+      width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .s3-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 28px;
+      border-radius: 24px;
+      background: rgba(10, 16, 26, 0.9);
+      border: 2px solid rgba(56, 189, 248, 0.55);
+    }
+    .s3-card-lime {
+      border-color: #c8ff00;
+    }
+    .s3-label {
+      font-family: "KinetoBold", sans-serif;
+      font-size: 30px;
+      color: #e2e8f0;
+    }
+    .s3-val-cyan {
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 38px;
+      color: #38bdf8;
+    }
+    .s3-val-lime {
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 38px;
+      color: #c8ff00;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene3_aicam" data-width="1080" data-height="1920">
+    <div id="s3-bg-wrap" data-layout-ignore="true">
+      <img id="s3-bg" src="assets/images/ai_camera.jpg" alt="ИИ-камера биомеханики" />
+      <div id="s3-scrim"></div>
+      <div id="s3-scanline"></div>
+    </div>
+
+    <div id="s3-safe">
+      <div id="s3-top">
+        <div id="s3-pill">LIVE ИИ-КАМЕРА VBT</div>
+        <div id="s3-title">
+          ПРОВЕРИТ ТЕХНИКУ<br />
+          <span class="s3-cyan">В РЕАЛЬНОМ ВРЕМЕНИ</span>
+        </div>
+      </div>
+
+      <div id="s3-metrics">
+        <div class="s3-card" id="s3-m1">
+          <div class="s3-label">Точки скелета</div>
+          <div class="s3-val-cyan">33 LIVE</div>
+        </div>
+        <div class="s3-card" id="s3-m2">
+          <div class="s3-label">Скорость штанги</div>
+          <div class="s3-val-cyan">0.86 м/с</div>
+        </div>
+        <div class="s3-card s3-card-lime" id="s3-m3">
+          <div class="s3-label">Оценка повтора</div>
+          <div class="s3-val-lime">96 / 100</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#s3-bg",
+      { scale: 1.08, y: 12 },
+      { scale: 1.0, y: -12, duration: 3.15, ease: "none" },
+      0
+    );
+    tl.fromTo(
+      "#s3-scanline",
+      { y: 360, opacity: 0.9 },
+      { y: 1260, opacity: 0.95, duration: 1.5, ease: "sine.inOut" },
+      0
+    );
+    tl.fromTo(
+      "#s3-scanline",
+      { y: 1260, opacity: 0.95 },
+      { y: 420, opacity: 0.7, duration: 1.5, ease: "sine.inOut", immediateRender: false },
+      1.5
+    );
+    tl.fromTo(
+      "#s3-top",
+      { y: -20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" },
+      0
+    );
+    tl.fromTo(
+      ".s3-card",
+      { x: -34, opacity: 0 },
+      { x: 0, opacity: 1, duration: 0.36, stagger: 0.22, ease: "power3.out" },
+      0.28
+    );
+    window.__timelines["scene3_aicam"] = tl;
+  </script>
+</template>

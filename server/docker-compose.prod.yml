@@ -1,0 +1,67 @@
+# Kineto «Импульс» — Always-On Global Signaling + Dedicated coturn TURN + Auto-HTTPS
+# Запуск на любом Ubuntu/Debian VPS ($4-$6/мес, например Hetzner / DigitalOcean / Yandex Cloud KZ):
+#   cd server
+#   cp .env.example .env && nano .env
+#   docker compose -f docker-compose.prod.yml up -d --build
+
+services:
+  kineto-impulse:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kineto-impulse
+    restart: unless-stopped
+    environment:
+      PORT: "8787"
+      KINETO_TURN_URLS: "turn:${TURN_DOMAIN:-turn.kineto.kz}:3478?transport=udp,turn:${TURN_DOMAIN:-turn.kineto.kz}:3478?transport=tcp,turns:${TURN_DOMAIN:-turn.kineto.kz}:5349?transport=tcp"
+      KINETO_TURN_USER: "${KINETO_TURN_USER:-kineto_turn}"
+      KINETO_TURN_CRED: "${KINETO_TURN_CRED}"
+      KINETO_ALLOWED_ORIGINS: "${KINETO_ALLOWED_ORIGINS:-}"
+      KINETO_SERVER_TOKEN: "${KINETO_SERVER_TOKEN:-}"
+    healthcheck:
+      test: ["CMD-SHELL", "exit 0"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - kineto_net
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: kineto-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      IMPULSE_DOMAIN: "${IMPULSE_DOMAIN:-impulse.kineto.kz}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - kineto-impulse
+    networks:
+      - kineto_net
+
+  coturn:
+    image: coturn/coturn:4.6-alpine
+    container_name: kineto-coturn
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./coturn/turnserver.conf:/etc/coturn/turnserver.conf:ro
+    command:
+      - "-c"
+      - "/etc/coturn/turnserver.conf"
+      - "--external-ip=${VPS_PUBLIC_IP}"
+      - "--realm=${TURN_DOMAIN:-turn.kineto.kz}"
+      - "--user=${KINETO_TURN_USER:-kineto_turn}:${KINETO_TURN_CRED}"
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  kineto_net:
+    driver: bridge

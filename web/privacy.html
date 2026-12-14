@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Политика конфиденциальности / Privacy Policy — Kineto</title>
+  <style>
+    :root { --bg:#0A0C10; --card:#12161F; --border:#232A38; --lime:#CDFF00; --cyan:#38BDF8; --text:#F3F5F8; --muted:#9BA6B8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.68; }
+    .wrap { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+    a { color:var(--cyan); text-decoration:none; }
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
+    .pill { font-size:12px; font-weight:800; color:#0A0C10; background:var(--lime); padding:4px 12px; border-radius:99px; }
+    h1 { font-size:30px; font-weight:900; margin-bottom:8px; }
+    h2 { font-size:20px; font-weight:800; color:var(--lime); margin:28px 0 10px; }
+    p, li { color:var(--muted); font-size:15px; margin-bottom:10px; }
+    ul { padding-left:20px; margin-bottom:12px; }
+    .box { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; margin:20px 0; }
+    hr { border:none; border-top:1px solid var(--border); margin:36px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a href="./index.html">← Kineto Home</a>
+      <span class="pill">Bundle ID: kz.kineto.app • Updated: 2026</span>
+    </div>
+
+    <h1>Политика конфиденциальности Kineto</h1>
+    <p>Настоящая Политика конфиденциальности описывает, как мобильное и веб-приложение <strong>Kineto</strong> (идентификатор приложения <code>kz.kineto.app</code>, разработанное в Республике Казахстан) обрабатывает и защищает ваши данные.</p>
+
+    <div class="box">
+      <strong>Главный принцип приватности Kineto:</strong> ваши данные о здоровье, весе, травмах, питании и видео с ИИ-камеры обрабатываются и хранятся <strong>локально на вашем устройстве</strong>. Мы не продаём персональные данные и не передаём видео с камеры на сторонние серверы.
+    </div>
+
+    <h2>1. Какие данные обрабатываются на устройстве</h2>
+    <ul>
+      <li><strong>Фитнес-профиль:</strong> имя/никнейм, пол, рост, вес, цель тренировок, отмеченные зоны травм, дневник подходов и питания (КБЖУ), водный баланс. Хранятся локально в защищённом хранилище устройства (AEAD AES-GCM).</li>
+      <li><strong>Камера (ИИ-анализ техники):</strong> видеопоток используется исключительно в реальном времени на процессоре вашего устройства (Google ML Kit / MediaPipe) для расчёта углов суставов и скорости повторений. Кадры и записи <strong>не сохраняются и не загружаются на сервер</strong>.</li>
+      <li><strong>Камера и микрофон (звонки «Импульс»):</strong> используются только во время активного аудио- или видеозвонка, инициированного вами, по защищённому шифрованному протоколу WebRTC (DTLS-SRTP).</li>
+      <li><strong>Переписка «Импульс»:</strong> текстовые сообщения между тренером и учеником защищаются сквозным шифрованием (E2EE) и передаются через сигнальный ретранслятор только в зашифрованном виде без долговременного хранения на сервере.</li>
+      <li><strong>Покупки и подписки:</strong> платежи обрабатываются исключительно через Apple App Store (StoreKit) или Google Play Billing. Kineto не имеет доступа к данным ваших банковских карт.</li>
+    </ul>
+
+    <h2>2. Сторонние сервисы и сетевая передача</h2>
+    <ul>
+      <li><strong>Сигнальные серверы и STUN/TURN-ретрансляторы:</strong> используются исключительно для установки соединения WebRTC между собеседниками (обмен техническими пакетами SDP/ICE) и доставки зашифрованных сообщений «Импульс».</li>
+      <li><strong>Реклама и трекинг:</strong> Kineto не использует сторонние рекламные SDK для межприложенческого отслеживания (IDFA/GAID tracking).</li>
+    </ul>
+
+    <h2>3. Удаление аккаунта и всех данных</h2>
+    <p>Вы можете полностью удалить свой профиль, историю тренировок, КБЖУ, чаты и локальные ключи шифрования в любой момент прямо в приложении: <strong>Профиль → Удалить аккаунт и все данные</strong>. Подробная инструкция и форма запроса доступны на странице <a href="./delete-account.html">Удаление аккаунта</a>.</p>
+
+    <h2>4. Контакты по вопросам конфиденциальности</h2>
+    <p>Email: <a href="mailto:support@kineto.kz">support@kineto.kz</a> • Instagram: <a href="https://www.instagram.com/kineto_app01/">@kineto_app01</a> • Республика Казахстан.</p>
+
+    <hr />
+
+    <h1>Privacy Policy (English Summary)</h1>
+    <p><strong>Kineto</strong> (<code>kz.kineto.app</code>) respects your privacy. Fitness metrics, injury preferences, workout history, and nutrition logs are stored locally on your device using authenticated encryption (AES-GCM).</p>
+    <ul>
+      <li><strong>Camera &amp; AI Pose Detection:</strong> Processed 100% on-device in real time. No camera frames or biometric videos are recorded or uploaded to any server.</li>
+      <li><strong>Microphone &amp; Video Calls ("Impulse"):</strong> Accessed solely during user-initiated calls encrypted via WebRTC (DTLS-SRTP). Text messages use end-to-end encryption (E2EE).</li>
+      <li><strong>In-App Purchases:</strong> Handled exclusively by Apple App Store and Google Play Billing. We never collect or store payment card details.</li>
+      <li><strong>Account &amp; Data Deletion:</strong> Delete all data anytime in-app via <em>Profile → Delete Account and All Data</em>, or visit our <a href="./delete-account.html">Account Deletion Page</a>.</li>
+      <li><strong>Contact:</strong> <a href="mailto:support@kineto.kz">support@kineto.kz</a></li>
+    </ul>
+  </div>
+</body>
+</html>

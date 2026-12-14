@@ -1,0 +1,156 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "KinetoBlack";
+      src: url("assets/fonts/KinetoBlack.ttf") format("truetype");
+      font-weight: 900;
+    }
+    @font-face {
+      font-family: "KinetoBold";
+      src: url("assets/fonts/KinetoBold.ttf") format("truetype");
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0a0c10;
+      font-family: "KinetoBold", sans-serif;
+    }
+    #s5-glow {
+      position: absolute;
+      left: 110px;
+      top: 340px;
+      width: 860px;
+      height: 860px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 255, 0, 0.26) 0%, rgba(56, 189, 248, 0.14) 44%, rgba(10, 12, 16, 0) 72%);
+    }
+    #s5-safe {
+      position: absolute;
+      left: 120px;
+      top: 250px;
+      width: 840px;
+      height: 1200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+    #s5-avatar-ring {
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      padding: 12px;
+      background: linear-gradient(135deg, #c8ff00, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #s5-avatar {
+      width: 376px;
+      height: 376px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    #s5-title {
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 64px;
+      line-height: 1.06;
+      color: #ffffff;
+    }
+    .s5-lime {
+      color: #c8ff00;
+    }
+    #s5-cta-pill {
+      width: 780px;
+      padding: 32px 34px;
+      border-radius: 32px;
+      background: #c8ff00;
+      color: #0a0c10;
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 46px;
+      line-height: 1.15;
+    }
+    #s5-sub {
+      font-family: "KinetoBold", sans-serif;
+      font-size: 36px;
+      line-height: 1.25;
+      color: #dbeafe;
+    }
+    #s5-handle {
+      padding: 16px 38px;
+      border-radius: 999px;
+      background: #121824;
+      border: 2px solid #38bdf8;
+      color: #38bdf8;
+      font-family: "KinetoBlack", sans-serif;
+      font-size: 36px;
+      letter-spacing: 0.04em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene5_cta" data-width="1080" data-height="1920">
+    <div id="s5-glow" data-layout-ignore="true"></div>
+
+    <div id="s5-safe">
+      <div id="s5-avatar-ring">
+        <img id="s5-avatar" src="assets/images/bars_avatar.png" alt="Барс Kineto" />
+      </div>
+
+      <div id="s5-title">
+        СКОРО В APP STORE<br />
+        <span class="s5-lime">И GOOGLE PLAY</span>
+      </div>
+
+      <div id="s5-cta-pill">
+        НАПИШИ «<span data-var-text="ctaWord">ТЕСТ</span>»<br />В КОММЕНТАРИЯХ
+      </div>
+
+      <div id="s5-sub">
+        Отправим ранний доступ<br />первым 100 подписчикам
+      </div>
+
+      <div id="s5-handle" data-var-text="handle">@kineto_app01</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#s5-avatar-ring",
+      { scale: 0.82, opacity: 0 },
+      { scale: 1.0, opacity: 1, duration: 0.42, ease: "back.out(1.6)" },
+      0
+    );
+    tl.fromTo(
+      "#s5-title",
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" },
+      0.16
+    );
+    tl.fromTo(
+      "#s5-cta-pill",
+      { scale: 0.9, opacity: 0 },
+      { scale: 1.0, opacity: 1, duration: 0.36, ease: "back.out(1.5)" },
+      0.34
+    );
+    // Energetic CTA pulse at 1.2s and 1.9s
+    tl.to("#s5-cta-pill", { scale: 1.04, duration: 0.22, ease: "power2.out" }, 1.15);
+    tl.to("#s5-cta-pill", { scale: 1.0, duration: 0.22, ease: "power2.inOut" }, 1.37);
+    tl.fromTo(
+      "#s5-sub",
+      { y: 14, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.24, ease: "power2.out" },
+      0.28
+    );
+    tl.fromTo(
+      "#s5-handle",
+      { y: 14, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.22, ease: "power2.out" },
+      0.32
+    );
+    window.__timelines["scene5_cta"] = tl;
+  </script>
+</template>

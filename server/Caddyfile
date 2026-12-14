@@ -1,0 +1,4 @@
+{$IMPULSE_DOMAIN:impulse.kineto.kz} {
+    encode gzip
+    reverse_proxy kineto-impulse:8787
+}
